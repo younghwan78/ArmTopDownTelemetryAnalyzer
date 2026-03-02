@@ -1,0 +1,42 @@
+# ============================================================
+# Camera HAL Performance Analyzer - Configuration
+# ============================================================
+# CLI 인자 → 환경변수 → config.yaml → 기본값 순으로 fallback
+# ============================================================
+
+trace_processor:
+  # Perfetto Trace Processor 바이너리 경로
+  # null이면 perfetto 패키지가 자동 다운로드
+  # 회사 환경에서는 수동으로 설치된 경로를 지정
+  binary_path: null
+  # TraceProcessor 초기화 타임아웃 (초)
+  timeout_seconds: 60
+
+analysis:
+  # 타겟 프로세스 이름 패턴 (SQL LIKE 조건)
+  # 여러 개 지정 시 OR 조건으로 결합
+  process_filter:
+    - "%camera%"
+    - "%hal%"
+  # 노이즈 제거를 위한 최소 CPU 사이클 임계값
+  # 이 값 미만의 스레드는 분석에서 제외
+  min_cpu_cycles: 10000000
+  # 분석할 상위 N개 스레드
+  top_n_threads: 20
+  # 스레드 순위 기준 메트릭 (CPU_CYCLES / INST_RETIRED)
+  ranking_metric: "CPU_CYCLES"
+
+llm:
+  # OpenAI-compatible API 엔드포인트 URL
+  # 회사 환경에서는 내부 엔드포인트 URL 지정
+  api_url: null
+  # API 인증 키 (환경변수 LLM_API_KEY 로도 설정 가능)
+  api_key: null
+  # LLM 모델명
+  model: "gpt-4"
+  # true면 실제 API 호출하지 않고 stub 응답 반환
+  stub_mode: true
+
+sql:
+  # SQL 쿼리 스크립트 디렉터리 경로 (프로젝트 루트 상대 경로)
+  query_dir: "sql"
